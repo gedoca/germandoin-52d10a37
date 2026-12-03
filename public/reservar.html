@@ -81,10 +81,11 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding-bottom:32px}
   </div>
   <label class="f" for="name">Tu nombre</label>
   <input type="text" id="name" autocomplete="name" placeholder="Nombre y apellido">
+  <label class="f" for="contact">Tu WhatsApp o email</label>
+  <input type="text" id="contact" autocomplete="tel" placeholder="Para confirmarte la sesión">
   <div class="total"><span id="totalLbl">Total</span><b id="total">—</b></div>
   <p class="err" id="err1" hidden></p>
-  <a class="btn main" id="go2" href="#" target="_blank" rel="noopener" style="margin-top:14px">Enviar solicitud y continuar</a>
-  <p class="note">Se abre WhatsApp con tu solicitud ya escrita. Envíala y vuelve aquí para ver cómo pagar.</p>
+  <button class="btn main" id="go2" style="margin-top:14px">Continuar al pago</button>
 </section>
 
 <section class="step" id="s2" hidden>
@@ -101,8 +102,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding-bottom:32px}
   <h2><span class="num">3</span>Elige tu horario</h2>
   <p class="hint">Gracias. Ahora elige el día y la hora en mi agenda. Si tomaste el pack, puedes agendar las cuatro sesiones desde el mismo enlace.</p>
   <a class="btn sun" id="cal" target="_blank" rel="noopener">Abrir agenda y reservar</a>
-  <a class="btn ghost" id="wa" target="_blank" rel="noopener" hidden>Enviarme el aviso de pago por WhatsApp</a>
-  <p class="note" id="waNote" hidden></p>
+  <p class="note">Recibí tu aviso de pago. Si tienes dudas, escríbeme por WhatsApp al +54 9 11 6272 0879.</p>
 </section>
 
 </div>
@@ -113,7 +113,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding-bottom:32px}
 {
 const CONFIG = {
   calendar: "https://calendar.app.google/bcwxbnN99WWgNE826",
-  whatsapp: "5491162720879",
+  registro: "https://script.google.com/macros/s/AKfycbzkhdAMcLNVfYJCrs2rsbvDktoe7gDxklMvQxu7P_hywpi37Hv87u55RXvN9uFCpQ/exec",
   metodos: [
     {id:"ars", region:"ar", nombre:"Transferencia", moneda:"ARS", precio:60000, pack:215000, datos:[["Alias","german.doin"]]},
     {id:"cop", region:"co", nombre:"Bancolombia", moneda:"COP", precio:200000, pack:720000, datos:[["Llave Bancolombia","germandoin@gmail.com"]]},
@@ -167,20 +167,24 @@ $("payBox").addEventListener("click", async e => {
   setTimeout(() => b.textContent = "Copiar", 1800);
 });
 
-const regionTxt = {ar:"Argentina", co:"Colombia", int:"otro país"};
-$("go2").onclick = e => {
-  const n = $("name").value.trim();
-  if (!n) { e.preventDefault(); $("err1").textContent = "Escribe tu nombre para continuar."; $("err1").hidden = false; return; }
+const regionTxt = {ar:"Argentina", co:"Colombia", int:"Otro país"};
+const rid = Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const tipoTxt = () => qty===1 ? "Sesión individual" : "Pack de 4 sesiones";
+function registrar(datos){
+  const body = JSON.stringify(Object.assign({id: rid, nombre: $("name").value.trim(), contacto: $("contact").value.trim(), pais: regionTxt[region], tipo: tipoTxt()}, datos));
+  try { fetch(CONFIG.registro, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"}, body}); } catch(e) {}
+}
+$("go2").onclick = () => {
+  const n = $("name").value.trim(), c = $("contact").value.trim();
+  if (!n || !c) { $("err1").textContent = "Completa tu nombre y un WhatsApp o email para confirmarte la sesión."; $("err1").hidden = false; return; }
   $("err1").hidden = true;
-  const msg = `Hola German, soy ${n}. Me interesa reservar ${qty===1?"una sesión individual":"el pack de 4 sesiones"} (escribo desde ${regionTxt[region]}). Ahora veo cómo pagar.`;
-  $("go2").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
-  step = 2; render(); setTimeout(() => $("s2").scrollIntoView({behavior:"smooth", block:"start"}), 300);
+  registrar({accion:"solicitud"});
+  step = 2; render(); setTimeout(() => $("s2").scrollIntoView({behavior:"smooth", block:"start"}), 100);
 };
 $("paid").onchange = e => $("go3").disabled = !e.target.checked;
 $("go3").onclick = () => {
   step = 3; render();
-  const msg = `Hola German, soy ${$("name").value.trim()}. Ya pagué ${qty===1?"1 sesión":"el pack de 4 sesiones"} (${totalTxt()}) por ${sel.nombre} ${sel.moneda}. Ahora reservo en tu agenda.`;
-  $("wa").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`; $("wa").hidden = false;
+  registrar({accion:"pago", medio: sel.nombre, monto: price() || "", moneda: sel.moneda});
   $("s3").scrollIntoView({behavior:"smooth", block:"start"});
 };
 $("cal").href = CONFIG.calendar;
