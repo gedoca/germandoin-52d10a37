@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { MessageSquare } from "lucide-react";
 import { WHATSAPP_URL } from "@/data/agenda";
+import UpcomingEventsList from "@/components/UpcomingEventsList";
 
 const AgendaSection = () => {
   const ref = useRef(null);
@@ -14,7 +15,7 @@ const AgendaSection = () => {
         initial={{ opacity: 0, y: 24 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
-        className="max-w-3xl mx-auto text-center"
+        className="max-w-4xl mx-auto text-center"
       >
         <div className="flex items-center justify-center gap-4 mb-4">
           <div className="h-px w-12 bg-accent" />
@@ -24,9 +25,11 @@ const AgendaSection = () => {
         <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground mb-6">
           Próximos <span className="italic text-accent">encuentros</span>
         </h2>
-        <p className="font-body text-base lg:text-lg text-muted-foreground leading-relaxed mb-8">
-          Estoy armando la agenda 2027. Escribime por WhatsApp para enterarte de las próximas fechas o para
-          llevar una actividad a tu ciudad.
+        <div className="mb-10">
+          <UpcomingEventsList />
+        </div>
+        <p className="font-body text-base text-muted-foreground leading-relaxed mb-6">
+          Escribime por WhatsApp para enterarte de las próximas fechas o para llevar una actividad a tu ciudad.
         </p>
         <a
           href={WHATSAPP_URL}

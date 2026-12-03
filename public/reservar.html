@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reserva tu sesión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#15201b,#e8efe9);--soft:light-dark(#5b6a62,#9fb1a6);--pine:light-dark(#1d4a3a,#163b2e);--moss:light-dark(#e7f0ea,#18261f);--line:light-dark(#d5e0d8,#2a3a32);--sun:#e9823a;--card:light-dark(#ffffff,#131e19)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:720px;margin:0 auto}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.band{background:var(--pine);color:#f3f7f4;padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:0}
+h1{font:800 clamp(32px,6vw,46px)/1.05 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 .4rem}
+.lead{margin:0;max-width:34em;color:#cfe0d6}
+.trail{position:relative;height:150px;margin-top:1.2rem}
+.trail svg{position:absolute;inset:0;width:100%;height:100%}
+main.band{padding-block:28px 56px}
+.step{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px;margin-bottom:14px}
+.step h2{font:700 21px/1.2 Manrope,sans-serif;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pine);color:#fff;font-size:14px;display:grid;place-items:center}
+.step.done .num{background:var(--sun)}
+.hint{color:var(--soft);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
+.opt{display:block;border:1.5px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:var(--bg)}
+.opt input{position:absolute;opacity:0}
+.opt b{display:block;font:700 16px Manrope,sans-serif}
+.opt span{font-size:13px;color:var(--soft)}
+.opt:has(input:checked){border-color:var(--pine);background:var(--moss);box-shadow:inset 0 0 0 1px var(--pine)}
+.opt:has(input:focus-visible){outline:2px solid var(--sun)}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text]{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus{outline:none;border-color:var(--pine)}
+.total{margin-top:16px;padding:14px;border-radius:10px;background:var(--moss);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.total b{font:800 26px Manrope,sans-serif;white-space:nowrap}
+.pay{border-left:3px solid var(--sun);padding:4px 0 4px 14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.row small{color:var(--soft);display:block;font-size:13px}
+.row code{font:600 15px Inter,sans-serif;overflow-wrap:anywhere}
+.copy{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;min-height:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:0;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.btn.main{background:var(--pine);color:#fff;width:100%}
+.btn.sun{background:var(--sun);color:#1b1208;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);width:100%;margin-top:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--pine);flex:none}
+.err{color:#c2410c;font-size:14px;margin:8px 0 0}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+footer{color:var(--soft);font-size:14px;text-align:center;padding-bottom:32px}
+@media (prefers-reduced-motion:no-preference){.glow{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{r:14}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Reserva tu sesión</h1>
+    <p class="lead">Acompañamiento online con Germán Doin desde el enfoque gestáltico-transpersonal. Elige, paga y agenda en tres pasos.</p>
+    <div class="trail" id="trail" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="band">
+<div class="wrap">
+
+<section class="step" id="s1">
+  <h2><span class="num">1</span>Tu sesión</h2>
+  <p class="hint">¿Desde dónde haces la sesión?</p>
+  <div class="grid" id="regions">
+    <label class="opt"><input type="radio" name="r" value="ar"><b>Argentina</b><span>Pago en pesos</span></label>
+    <label class="opt"><input type="radio" name="r" value="co"><b>Colombia</b><span>Pago en pesos</span></label>
+    <label class="opt"><input type="radio" name="r" value="int" checked><b>Otro país</b><span>Pago en USD o EUR</span></label>
+  </div>
+  <p class="hint" style="margin:16px 0 8px">¿Qué quieres reservar?</p>
+  <div class="grid" id="packs">
+    <label class="opt"><input type="radio" name="p" value="1" checked><b>Sesión individual</b><span id="p1"></span></label>
+    <label class="opt"><input type="radio" name="p" value="4"><b>Pack de 4 sesiones</b><span id="p4"></span></label>
+  </div>
+  <label class="f" for="name">Tu nombre</label>
+  <input type="text" id="name" autocomplete="name" placeholder="Nombre y apellido">
+  <div class="total"><span id="totalLbl">Total</span><b id="total">—</b></div>
+  <p class="err" id="err1" hidden></p>
+  <a class="btn main" id="go2" href="#" target="_blank" rel="noopener" style="margin-top:14px">Enviar solicitud y continuar</a>
+  <p class="note">Se abre WhatsApp con tu solicitud ya escrita. Envíala y vuelve aquí para ver cómo pagar.</p>
+</section>
+
+<section class="step" id="s2" hidden>
+  <h2><span class="num">2</span>Pago</h2>
+  <p class="hint">¿Cómo te queda más cómodo pagar?</p>
+  <div class="grid" id="methods" style="margin-bottom:16px"></div>
+  <p class="hint" id="payHint"></p>
+  <div class="pay" id="payBox"></div>
+  <label class="check"><input type="checkbox" id="paid"> Ya hice el pago de <strong id="paidAmt"></strong></label>
+  <button class="btn main" id="go3" disabled>Informar pago y elegir horario</button>
+</section>
+
+<section class="step" id="s3" hidden>
+  <h2><span class="num">3</span>Elige tu horario</h2>
+  <p class="hint">Gracias. Ahora elige el día y la hora en mi agenda. Si tomaste el pack, puedes agendar las cuatro sesiones desde el mismo enlace.</p>
+  <a class="btn sun" id="cal" target="_blank" rel="noopener">Abrir agenda y reservar</a>
+  <a class="btn ghost" id="wa" target="_blank" rel="noopener" hidden>Enviarme el aviso de pago por WhatsApp</a>
+  <p class="note" id="waNote" hidden></p>
+</section>
+
+</div>
+</main>
+<footer class="band">Si ningún horario te funciona, escríbeme y lo coordinamos.<br><a href="/" style="color:inherit">← Volver a germandoin.com</a></footer>
+
+<script>
+{
+const CONFIG = {
+  calendar: "https://calendar.app.google/bcwxbnN99WWgNE826",
+  whatsapp: "5491162720879",
+  metodos: [
+    {id:"ars", region:"ar", nombre:"Transferencia", moneda:"ARS", precio:60000, pack:215000, datos:[["Alias","german.doin"]]},
+    {id:"cop", region:"co", nombre:"Bancolombia", moneda:"COP", precio:200000, pack:720000, datos:[["Llave Bancolombia","germandoin@gmail.com"]]},
+    {id:"paypal", region:"int", nombre:"PayPal", moneda:"USD", precio:50, pack:180, datos:[["Cuenta PayPal","germandoin@gmail.com"]]},
+    {id:"wise", region:"int", nombre:"Wise", moneda:"USD", precio:50, pack:180, datos:[["Wisetag","@germandoinc"]]},
+    {id:"arq", region:"int", nombre:"ARQ", moneda:"USD", precio:50, pack:180, datos:[["Usuario ARQ","$germandoin"]]},
+    {id:"wu", region:"int", nombre:"Western Union", moneda:"EUR", precio:45, pack:155, datos:[]}
+  ]
+};
+
+const $ = id => document.getElementById(id);
+let sel = CONFIG.metodos[0], qty = 1, step = 1;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n, cur) => new Intl.NumberFormat("es", {style:"currency", currency:cur, maximumFractionDigits: cur==="ARS"||cur==="COP"?0:2}).format(n);
+const price = () => qty===4 ? sel.pack : sel.precio;
+const totalTxt = () => price() ? fmt(price(), sel.moneda) : "Valor acordado";
+
+let region = "int";
+function drawMethods(){
+  const list = CONFIG.metodos.map((m,i)=>[m,i]).filter(([m])=>m.region===region);
+  sel = list[0][0];
+  $("methods").innerHTML = list.map(([m,i],k) =>
+  `<label class="opt"><input type="radio" name="m" value="${i}" ${k===0?"checked":""}><b>${esc(m.nombre)}</b><span>${esc(m.moneda)}${m.precio?" · "+esc(fmt(m.precio,m.moneda))+" la sesión":""}</span></label>`).join("");
+}
+$("regions").addEventListener("change", e => { region = e.target.value; drawMethods(); render(); });
+drawMethods();
+$("methods").addEventListener("change", e => { sel = CONFIG.metodos[+e.target.value]; render(); });
+$("packs").addEventListener("change", e => { qty = +e.target.value; render(); });
+
+function render(){
+  $("p1").textContent = sel.precio ? fmt(sel.precio, sel.moneda) : "1 encuentro";
+  $("p4").textContent = sel.pack ? fmt(sel.pack, sel.moneda) + (sel.precio && sel.pack < sel.precio*4 ? " · ahorras " + fmt(sel.precio*4-sel.pack, sel.moneda) : "") : "Para sostener un proceso";
+  $("totalLbl").textContent = qty===1 ? "Total · sesión individual" : "Total · pack de 4 sesiones";
+  $("total").textContent = totalTxt();
+  $("paidAmt").textContent = totalTxt().toLowerCase()==="valor acordado" ? "el valor acordado" : totalTxt();
+  $("payHint").textContent = `${sel.nombre} en ${sel.moneda}. Realiza el pago con estos datos:`;
+  let h = "";
+  if (sel.link && /^https:\/\//.test(sel.link)) h += `<div class="row"><span><small>Pago en línea</small><code>${esc(sel.nombre)}</code></span><a class="copy" href="${esc(sel.link)}" target="_blank" rel="noopener">Pagar ahora</a></div>`;
+  sel.datos.forEach(([k,v]) => { h += `<div class="row"><span><small>${esc(k)}</small><code>${esc(v)}</code></span><button class="copy" data-v="${esc(v)}">Copiar</button></div>`; });
+  if (!h) h = `<div class="row"><span>Te paso los datos de pago por mensaje. Escríbeme indicando ${esc(sel.nombre)} (${esc(sel.moneda)}).</span></div>`;
+  h += `<div class="row"><span><small>Monto</small><code>${esc(totalTxt())}</code></span></div>`;
+  $("payBox").innerHTML = h;
+  ["s1","s2","s3"].forEach((id,i) => { $(id).hidden = i+1>step; $(id).classList.toggle("done", i+1<step); });
+  drawTrail();
+}
+
+$("payBox").addEventListener("click", async e => {
+  const b = e.target.closest("button.copy"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.v); b.textContent = "Copiado"; }
+  catch { b.textContent = "Selecciónalo y copia"; }
+  setTimeout(() => b.textContent = "Copiar", 1800);
+});
+
+const regionTxt = {ar:"Argentina", co:"Colombia", int:"otro país"};
+$("go2").onclick = e => {
+  const n = $("name").value.trim();
+  if (!n) { e.preventDefault(); $("err1").textContent = "Escribe tu nombre para continuar."; $("err1").hidden = false; return; }
+  $("err1").hidden = true;
+  const msg = `Hola German, soy ${n}. Me interesa reservar ${qty===1?"una sesión individual":"el pack de 4 sesiones"} (escribo desde ${regionTxt[region]}). Ahora veo cómo pagar.`;
+  $("go2").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  step = 2; render(); setTimeout(() => $("s2").scrollIntoView({behavior:"smooth", block:"start"}), 300);
+};
+$("paid").onchange = e => $("go3").disabled = !e.target.checked;
+$("go3").onclick = () => {
+  step = 3; render();
+  const msg = `Hola German, soy ${$("name").value.trim()}. Ya pagué ${qty===1?"1 sesión":"el pack de 4 sesiones"} (${totalTxt()}) por ${sel.nombre} ${sel.moneda}. Ahora reservo en tu agenda.`;
+  $("wa").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`; $("wa").hidden = false;
+  $("s3").scrollIntoView({behavior:"smooth", block:"start"});
+};
+$("cal").href = CONFIG.calendar;
+
+const box = $("trail");
+function drawTrail(){
+  const W = box.clientWidth, H = box.clientHeight; if (!W) return;
+  const pts = [[W*.12,H*.78],[W*.5,H*.5],[W*.86,H*.22]];
+  const labels = ["Elegir","Pagar","Reservar"];
+  const ridge = (y,a,f) => { let d=`M0 ${H}`; for (let x=0;x<=W;x+=W/24){ d+=` L${x.toFixed(1)} ${(y+Math.sin(x/W*Math.PI*f)*a).toFixed(1)}`; } return d+` L${W} ${H} Z`; };
+  const path = `M${pts[0]} C${W*.3},${H*.8} ${W*.3},${H*.45} ${pts[1]} S${W*.72},${H*.3} ${pts[2]}`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+    <path d="${ridge(H*.42,H*.18,3.2)}" fill="#2a5a48"/>
+    <path d="${ridge(H*.62,H*.14,2.1)}" fill="#33684f"/>
+    <path d="${ridge(H*.82,H*.08,1.4)}" fill="var(--bg)"/>
+    <path d="${path}" fill="none" stroke="#f3f7f4" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round" opacity=".85"/>
+    ${pts.map(([x,y],i)=>{const on=i+1===step, done=i+1<step; return `
+      ${on?`<circle class="glow" cx="${x}" cy="${y}" r="11" fill="#e9823a" opacity=".35"/>`:""}
+      <circle cx="${x}" cy="${y}" r="7" fill="${on||done?"#e9823a":"#f3f7f4"}" stroke="#1d4a3a" stroke-width="2"/>
+      <text x="${x}" y="${y-16}" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="14" fill="#f3f7f4" style="paint-order:stroke;stroke:#1d4a3a;stroke-width:4px">${labels[i]}</text>`;}).join("")}
+  </svg>`;
+}
+const ro = new ResizeObserver(drawTrail); ro.observe(box);
+render();
+}
+</script>
+</body>
+</html>

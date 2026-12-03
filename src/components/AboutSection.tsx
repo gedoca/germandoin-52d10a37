@@ -9,8 +9,8 @@ const timelineEvents = [
   { year: "2015", text: "Diseña la Semana de las Educaciones Alternativas en Bogotá" },
   { year: "2019", text: "Funda Proyecto C (2019–2023)" },
   { year: "2022", text: "Formación en el enfoque gestalt-transpersonal (SAT & Aramí)" },
-  { year: "2025", text: "Mentor en ARKA – Escuela de Formación Transpersonal de Colombia" },
-  { year: "2025", text: "Crea El Año del Salto" },
+  { year: "2025", text: "Mentor y coordinador pedagógico en ARKA – Escuela de Formación Transpersonal de Colombia" },
+  { year: "2025", text: "Crea El Año del Salto, experiencia educativa para jóvenes (primera edición: Sicilia, 2026)" },
 ];
 
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => {
@@ -52,7 +52,7 @@ const AboutSection = () => {
             <div className="font-body text-muted-foreground leading-relaxed space-y-4 text-base lg:text-lg">
               <p>
                 <strong className="text-foreground">Germán Doin Campos</strong> es un profesional
-                argentino de 37 años, padre de dos hijos, técnico en Comunicación Social y
+                argentino de 39 años, padre de dos hijos, técnico en Comunicación Social y
                 Producción Audiovisual.
               </p>
               <p>

@@ -26,18 +26,18 @@ const timelineEvents = [
   { year: "2019", text: "Funda Proyecto C – laboratorio de transformación educativa (2019–2023)" },
   { year: "2022", text: "Formación en el enfoque gestalt-transpersonal (Programa SAT & Aramí)" },
   { year: "2025", text: "Inicia Travesía Vincular junto a Cintia Alegre" },
-  { year: "2026", text: "Mentor en ARKA – Escuela de Formación Transpersonal de Colombia" },
-  { year: "2026", text: "Crea El Año del Salto – programa de transformación personal" },
+  { year: "2025", text: "Mentor y coordinador pedagógico en ARKA – Escuela de Formación Transpersonal de Colombia" },
+  { year: "2025", text: "Crea El Año del Salto, experiencia educativa para jóvenes (primera edición: Sicilia, 2026)" },
 ];
 
 const projects = [
   {
     icon: Sparkles,
     title: "ARKA",
-    role: "Mentor desde 2025",
+    role: "Mentor y Coordinador Pedagógico desde 2025",
     description:
-      "Escuela de Formación Transpersonal de Colombia. Un espacio de formación profunda que integra psicoterapia, autoconocimiento y espiritualidad.",
-    url: "https://www.escuelaarka.com",
+      "Escuela de Formación Transpersonal de Colombia. Un espacio de formación profunda que integra enfoques gestálticos y transpersonales, autoconocimiento y espiritualidad.",
+    url: "https://www.arkaescuela.com",
     urlLabel: "Visitar ARKA",
   },
   {
@@ -45,8 +45,8 @@ const projects = [
     title: "El Año del Salto",
     role: "Creador",
     description:
-      "Un programa de transformación personal que invita a dar el salto hacia una vida más auténtica y alineada con el propósito.",
-    url: "https://www.elaniodelsalto.com",
+      "Una experiencia educativa inmersiva de un mes para jóvenes de 16 a 20 años que terminan la secundaria, con un equipo internacional de educadores. Viaje, comunidad y autoconocimiento para dar el salto a la vida adulta.",
+    url: "https://www.saltovivo.com",
     urlLabel: "Visitar El Año del Salto",
   },
   {
@@ -120,7 +120,7 @@ const Perfil = () => {
                 </h1>
                 <div className="font-body text-muted-foreground leading-relaxed space-y-4 text-base lg:text-lg">
                   <p>
-                    Germán Doin Campos es un profesional argentino de 38 años, padre de dos hijos, técnico en
+                    Germán Doin Campos es un profesional argentino de 39 años, padre de dos hijos, técnico en
                     Comunicación Social y Producción Audiovisual.
                   </p>
                   <p>
@@ -285,17 +285,29 @@ const Perfil = () => {
                   Sesiones <span className="italic text-accent">Individuales</span>
                 </h2>
                 <p className="font-body text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-6">
-                  Ofrezco sesiones individuales de counselling y acompañamiento, en modalidad virtual y presencial. Un espacio para explorar tu mundo interno, tus vínculos y tu camino de crecimiento personal.
+                  Ofrezco sesiones individuales de counselling y acompañamiento, online por videollamada. Un espacio para explorar tu mundo interno, tus vínculos y tu camino de crecimiento personal.
                 </p>
-                <a
-                  href="https://wa.me/5491162720879"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground font-body text-sm font-medium rounded-sm hover:bg-primary/90 transition-colors"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  Consultar por sesiones
-                </a>
+                <p className="font-body text-sm text-muted-foreground max-w-2xl mx-auto mb-6">
+                  Sesiones presenciales: a confirmar por{" "}
+                  <a href="https://wa.me/5491162720879" target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:text-foreground">mensaje de WhatsApp</a>.
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a
+                    href="/reservar.html"
+                    className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground font-body text-sm font-medium rounded-sm hover:bg-primary/90 transition-colors"
+                  >
+                    Reservar sesión
+                  </a>
+                  <a
+                    href="https://wa.me/5491162720879"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-8 py-3 border border-border text-foreground font-body text-sm font-medium rounded-sm hover:bg-muted/50 transition-colors"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    ¿Tienes dudas? Escríbeme por WhatsApp
+                  </a>
+                </div>
                 <Aviso className="mt-8" />
               </div>
             </div>

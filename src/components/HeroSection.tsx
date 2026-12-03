@@ -41,6 +41,12 @@ const HeroSection = () => {
             Acompaño procesos de transformación personal, educativa y vincular desde hace más de 15 años en América
             Latina.
           </p>
+          <a
+            href="/reservar.html"
+            className="mt-8 inline-flex items-center justify-center px-10 py-4 bg-primary text-primary-foreground font-body text-base font-medium rounded-sm shadow-lg hover:bg-primary/90 transition-colors"
+          >
+            Reservar una sesión
+          </a>
         </motion.div>
       </div>
 

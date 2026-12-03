@@ -30,7 +30,7 @@ const pillars = [
   {
     icon: Compass,
     title: "Autoconocimiento Transpersonal",
-    description: "Integración de psicoterapia gestáltica, trabajo corporal y estados ampliados de conciencia para una comprensión profunda del ser.",
+    description: "Integración del enfoque gestáltico, trabajo corporal y estados ampliados de conciencia para una comprensión profunda del ser.",
   },
   {
     icon: Mic,
@@ -212,8 +212,8 @@ const TravesiaVincular = () => {
                 <p className="font-body text-sm text-muted-foreground leading-relaxed">
                   Educador, comunicador y acompañante en procesos de autoconocimiento. Cofundador y
                   mentor en Arka – Escuela de Formación Transpersonal. Con más de 15 años de experiencia
-                  coordinando grupos en el ámbito educativo, artístico y psicoterapéutico. Formado en
-                  Gestalt y psicoterapias integrativas.
+                  coordinando grupos en el ámbito educativo, artístico y de acompañamiento. Formado en
+                  Gestalt y enfoques integrativos.
                 </p>
               </div>
             </FadeIn>

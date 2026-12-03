@@ -36,7 +36,7 @@ const facets = [
       "Integración cuerpo–emoción–conciencia.",
     ],
     cta: "Conocer mi enfoque",
-    link: "/contacto",
+    link: "/sesiones-terapia",
   },
 ];
 

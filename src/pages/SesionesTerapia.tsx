@@ -41,6 +41,19 @@ const modalities = [
   },
 ];
 
+const pricing: { title: string; subtitle: string; rows: [string, string][] }[] = [
+  {
+    title: "Sesión individual",
+    subtitle: "1 sesión de 55 minutos",
+    rows: [["Internacional", "USD 50"], ["Argentina", "ARS 60.000"], ["Colombia", "COP 200.000"]],
+  },
+  {
+    title: "Pack de 4 sesiones",
+    subtitle: "4 sesiones de 55 minutos",
+    rows: [["Internacional", "USD 180"], ["Argentina", "ARS 215.000"], ["Colombia", "COP 720.000"]],
+  },
+];
+
 const SesionesTerapia = () => {
   return (
     <Layout>
@@ -62,6 +75,23 @@ const SesionesTerapia = () => {
               orientados al autoconocimiento, la madurez emocional y la
               transformación de los vínculos.
             </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <a
+                href="/reservar.html"
+                className="inline-flex items-center justify-center px-8 py-3 bg-primary text-primary-foreground font-body text-sm font-medium rounded-sm hover:bg-primary/90 transition-colors"
+              >
+                Reservar sesión
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3 border border-border text-foreground font-body text-sm font-medium rounded-sm hover:bg-muted/50 transition-colors"
+              >
+                <MessageSquare className="w-4 h-4" />
+                ¿Tienes dudas? Escríbeme por WhatsApp
+              </a>
+            </div>
           </FadeIn>
         </div>
       </section>
@@ -119,6 +149,13 @@ const SesionesTerapia = () => {
                   <p className="font-body text-sm text-muted-foreground">
                     Las sesiones se realizan por videollamada, lo que permite conectar desde cualquier lugar del mundo.
                   </p>
+                  <p className="font-body text-sm text-muted-foreground mt-2">
+                    Sesiones presenciales: a confirmar por{" "}
+                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:text-foreground">
+                      mensaje de WhatsApp
+                    </a>
+                    .
+                  </p>
                 </div>
               </div>
             </FadeIn>
@@ -137,25 +174,77 @@ const SesionesTerapia = () => {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Valores */}
       <section className="py-20 lg:py-28 px-6 sm:px-12 lg:px-16">
+        <div className="max-w-5xl mx-auto">
+          <FadeIn>
+            <div className="flex items-center gap-4 mb-6">
+              <div className="h-px w-12 bg-accent" />
+              <span className="font-body text-sm tracking-widest uppercase text-muted-foreground">Valores</span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl text-foreground mb-4">
+              Inversión por <span className="italic text-accent">sesión</span>
+            </h2>
+            <p className="font-body text-sm text-muted-foreground mb-12">Sesiones de 55 minutos, online por videollamada.</p>
+          </FadeIn>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {pricing.map((plan, i) => (
+              <FadeIn key={plan.title} delay={0.1 * i}>
+                <div className="border border-border rounded-sm p-6 lg:p-8 bg-card h-full">
+                  <h3 className="font-display text-2xl text-foreground mb-1">{plan.title}</h3>
+                  <p className="font-body text-sm text-muted-foreground mb-6">{plan.subtitle}</p>
+                  <dl className="space-y-3">
+                    {plan.rows.map(([region, value]) => (
+                      <div key={region} className="flex justify-between gap-4 border-b border-border/60 pb-2 last:border-0">
+                        <dt className="font-body text-sm text-muted-foreground">{region}</dt>
+                        <dd className="font-body text-sm font-medium text-foreground">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+          <FadeIn delay={0.2}>
+            <div className="mt-10 text-center">
+              <a
+                href="/reservar.html"
+                className="inline-flex items-center justify-center px-10 py-3 bg-primary text-primary-foreground font-body text-sm font-medium rounded-sm hover:bg-primary/90 transition-colors"
+              >
+                Reservar sesión
+              </a>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 lg:py-28 px-6 sm:px-12 lg:px-16 bg-card">
         <div className="max-w-3xl mx-auto text-center">
           <FadeIn>
             <h2 className="font-display text-3xl sm:text-4xl text-foreground mb-4">
               ¿Querés iniciar un <span className="italic text-accent">proceso</span>?
             </h2>
             <p className="font-body text-muted-foreground mb-8 max-w-xl mx-auto">
-              Escribime para coordinar una primera sesión exploratoria sin compromiso. Conversamos sobre tu momento actual y vemos si este espacio es para vos.
+              Reserva tu primera sesión: conversamos sobre tu momento actual y vemos juntos cómo seguir.
             </p>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground font-body text-sm font-medium rounded-sm hover:bg-primary/90 transition-colors"
-            >
-              <MessageSquare className="w-4 h-4" />
-              Contactar por WhatsApp
-            </a>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a
+                href="/reservar.html"
+                className="inline-flex items-center justify-center px-8 py-3 bg-primary text-primary-foreground font-body text-sm font-medium rounded-sm hover:bg-primary/90 transition-colors"
+              >
+                Reservar sesión
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3 border border-border text-foreground font-body text-sm font-medium rounded-sm hover:bg-muted/50 transition-colors"
+              >
+                <MessageSquare className="w-4 h-4" />
+                ¿Tienes dudas? Escríbeme por WhatsApp
+              </a>
+            </div>
           </FadeIn>
         </div>
       </section>

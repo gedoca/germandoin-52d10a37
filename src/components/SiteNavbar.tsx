@@ -192,16 +192,31 @@ const SiteNavbar = () => {
               </div>
             )}
           </div>
+
+          <a
+            href="/reservar.html"
+            className="inline-flex items-center px-5 py-2 bg-primary text-primary-foreground font-body text-sm font-medium rounded-sm shadow-sm hover:bg-primary/90 transition-colors"
+          >
+            Reservar sesión
+          </a>
         </div>
 
         {/* Mobile toggle */}
+        <div className="lg:hidden flex items-center gap-2">
+        <a
+          href="/reservar.html"
+          className="inline-flex items-center px-4 py-2 bg-primary text-primary-foreground font-body text-xs font-medium rounded-sm hover:bg-primary/90 transition-colors"
+        >
+          Reservar sesión
+        </a>
         <button
-          className="lg:hidden p-2 text-foreground"
+          className="p-2 text-foreground"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Menú"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
+        </div>
       </div>
 
       {/* Mobile menu */}

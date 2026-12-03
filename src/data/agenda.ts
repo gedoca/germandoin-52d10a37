@@ -1,4 +1,4 @@
-import { Compass, Sparkles, HeartHandshake, PartyPopper, Mic, Users } from "lucide-react";
+import { Rocket, Compass, Sparkles, HeartHandshake, PartyPopper, Mic, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export interface AgendaEvent {
@@ -10,13 +10,21 @@ export interface AgendaEvent {
   dateDetail: string;
   link: string;
   highlighted: boolean;
-  slug: "viaje-sanador" | "desaprender" | "vinculos-autenticos" | "fiesta-pedagogia" | "guadalajara" | "estado-de-mexico" | "san-miguel-de-allende" | "san-luis-potosi" | "barcelona";
+  slug: "viaje-sanador" | "desaprender" | "vinculos-autenticos" | "fiesta-pedagogia" | "guadalajara" | "estado-de-mexico" | "san-miguel-de-allende" | "san-luis-potosi" | "barcelona" | "isoca" | "investigacion-vincular" | "ano-del-salto";
+  /** true cuando link es una URL externa o WhatsApp (se abre en otra pestaña). */
+  external?: boolean;
 }
 
 const WHATSAPP_URL = "https://wa.me/5491162720879";
 
-/** Actividades confirmadas a futuro. Las ya realizadas quedan en pastEvents como archivo. */
-export const upcomingEvents: AgendaEvent[] = [];
+/** Actividades confirmadas a futuro, ordenadas por fecha. Las ya realizadas quedan en pastEvents como archivo. */
+export const upcomingEvents: AgendaEvent[] = [
+  { type: "Retiro", name: "Viaje Sanador", icon: Compass, location: "Argentina", date: "Enero 2027", dateDetail: "Segunda quincena de enero 2027", link: "/viaje-sanador", highlighted: false, slug: "viaje-sanador" },
+  { type: "Conferencia Taller", name: "Pedagogía del Vínculo", icon: Mic, location: "Isoca Festival", date: "Febrero 2027", dateDetail: "Febrero 2027 · fecha a confirmar", link: WHATSAPP_URL, external: true, highlighted: true, slug: "isoca" },
+  { type: "Taller", name: "Grupo de Investigación Vincular", icon: Users, location: "Buenos Aires, Argentina", date: "Marzo 2027", dateDetail: "Marzo 2027", link: WHATSAPP_URL, external: true, highlighted: false, slug: "investigacion-vincular" },
+  { type: "Festival", name: "Fiesta de la Pedagogía Viva", icon: PartyPopper, location: "Lugar por confirmar", date: "Julio 2027", dateDetail: "Julio 2027", link: WHATSAPP_URL, external: true, highlighted: false, slug: "fiesta-pedagogia" },
+  { type: "Retiro", name: "El Año del Salto", icon: Rocket, location: "Lugar por confirmar", date: "Octubre 2027", dateDetail: "Octubre 2027", link: "https://www.saltovivo.com", external: true, highlighted: false, slug: "ano-del-salto" },
+];
 
 export const pastEvents: AgendaEvent[] = [
   {

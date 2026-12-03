@@ -3,6 +3,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Calendar, MessageSquare } from "lucide-react";
 import { WHATSAPP_URL } from "@/data/agenda";
+import UpcomingEventsList from "@/components/UpcomingEventsList";
 
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => {
   const ref = useRef(null);
@@ -42,28 +43,11 @@ const Agenda = () => {
         </div>
       </section>
 
-      {/* Agenda en preparación */}
+      {/* Próximos eventos */}
       <section className="py-20 lg:py-28 px-6 sm:px-12 lg:px-16">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-4xl mx-auto">
           <FadeIn>
-            <div className="p-10 border border-border rounded-sm bg-card">
-              <h2 className="font-display text-3xl sm:text-4xl text-foreground mb-4">
-                Agenda 2027 <span className="italic text-accent">en preparación</span>
-              </h2>
-              <p className="font-body text-muted-foreground mb-8 max-w-xl mx-auto leading-relaxed">
-                Estoy armando la agenda 2027. Escribime por WhatsApp para enterarte de las próximas fechas o
-                para llevar una actividad a tu ciudad.
-              </p>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground font-body text-sm font-medium rounded-sm hover:bg-primary/90 transition-colors"
-              >
-                <MessageSquare className="w-4 h-4" />
-                Contactar por WhatsApp
-              </a>
-            </div>
+            <UpcomingEventsList />
           </FadeIn>
         </div>
       </section>

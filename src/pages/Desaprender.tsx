@@ -146,7 +146,7 @@ const Desaprender = () => {
                 </p>
                 <p className="font-body text-muted-foreground leading-relaxed mb-6">
                   Diferentes ejercicios traídos de las educaciones alternativas, la psicología social,
-                  la psicoterapia gestáltica y la danza movimiento terapia nos acompañan en el
+                  el enfoque gestáltico y la danza movimiento nos acompañan en el
                   descubrimiento de estas cualidades.
                 </p>
                 <div className="aspect-[16/10] overflow-hidden rounded-sm">
@@ -246,7 +246,7 @@ const Desaprender = () => {
               <p className="font-body text-muted-foreground leading-relaxed max-w-3xl">
                 La naturaleza de la propuesta requiere un acompañamiento del grupo por parte de personas
                 con formación y experiencia en educación alternativa, trabajo en grupos, psicología y
-                psicoterapia. El tipo de trabajo requiere cercanía, por lo que recomendamos la presencia
+                acompañamiento de procesos. El tipo de trabajo requiere cercanía, por lo que recomendamos la presencia
                 de un mínimo de 1 facilitador por cada 20 personas.
               </p>
             </div>

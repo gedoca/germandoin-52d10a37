@@ -250,7 +250,7 @@ const VinculosAutenticos = () => {
                 <p className="font-body text-sm text-muted-foreground leading-relaxed">
                   Educador, comunicador y acompañante en procesos de autoconocimiento. Cofundador y mentor
                   en Arka – Escuela de Formación Transpersonal. Con más de 15 años de experiencia coordinando
-                  grupos. Formado en Gestalt y psicoterapias integrativas.
+                  grupos. Formado en Gestalt y enfoques integrativos.
                 </p>
               </div>
               <div className="p-8 border border-border rounded-sm bg-background">

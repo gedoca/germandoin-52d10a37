@@ -282,7 +282,7 @@ const SanMiguelDeAllende = () => {
                   </p>
                   <p className="font-body text-muted-foreground leading-relaxed mb-6">
                     Diferentes ejercicios traídos de las educaciones alternativas, la psicología social,
-                    la psicoterapia gestáltica y la danza movimiento terapia nos acompañan en el
+                    el enfoque gestáltico y la danza movimiento nos acompañan en el
                     descubrimiento de estas cualidades.
                   </p>
                   <div className="aspect-[16/10] overflow-hidden rounded-sm">
