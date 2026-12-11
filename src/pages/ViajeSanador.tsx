@@ -2,7 +2,8 @@ import Layout from "@/components/Layout";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { Compass, ArrowLeft, Quote, MessageCircle, Flower2, Brain, Sunrise, Moon } from "lucide-react";
+import { Compass, ArrowLeft, Quote, MessageCircle, Flower2, Brain, Sunrise, Moon, CalendarDays, MapPin, Users, Sparkles, Wallet } from "lucide-react";
+import Aviso from "@/components/Aviso";
 import NextEditionSection from "@/components/NextEditionSection";
 import viajeHero from "@/assets/viaje-sanador-hero.jpg";
 import viajeFuego from "@/assets/viaje-sanador-fuego.jpg";
@@ -12,6 +13,26 @@ import viajeAmbiente from "@/assets/viaje-sanador-ambiente.jpg";
 import retiroCojines from "@/assets/retiro-cojines-ambiente.jpg";
 
 const WHATSAPP_URL = "https://wa.me/5491162720879";
+
+/** Edición en curso. La ubicación exacta no se publica: se comparte en privado con quienes se inscriben. */
+const EDICION = {
+  titulo: "Enero 2027 · Argentina",
+  fechas: "Sábado 9 y domingo 10 de enero de 2027",
+  fechasDetalle: "Una noche, de sábado a domingo",
+  zona: "Provincia de Buenos Aires",
+  zonaDetalle: "La ubicación exacta se comparte con quienes confirman su lugar",
+  cupo: "Grupo reducido de hasta 10 personas",
+  incluye: [
+    "Una sesión individual de preparación antes del retiro",
+    "El retiro completo, con alojamiento y comidas",
+    "El desayuno y la dinámica de integración del domingo",
+  ],
+  /** Si queda vacío, la página invita a consultar el valor por WhatsApp. */
+  precio: "",
+  whatsappTexto: "Hola Germán, quiero recibir información sobre el Viaje Sanador de enero 2027.",
+};
+
+const WHATSAPP_EDICION_URL = `${WHATSAPP_URL}?text=${encodeURIComponent(EDICION.whatsappTexto)}`;
 
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => {
   const ref = useRef(null);
@@ -33,7 +54,7 @@ const steps = [
     icon: MessageCircle,
     number: "01",
     title: "Sesiones de Preparación",
-    description: "Antes del retiro realizamos al menos 1 sesión individual de preparación para conocernos, conversar sobre la propuesta e indagar en tu intención, experiencia previa y cultivo de tus recursos de cara al viaje. En esta entrevista también revisamos tu estado de salud general y tu historia, para evaluar si la experiencia es adecuada para vos en este momento. Se firma un consentimiento informado.",
+    description: "Antes del retiro realizamos al menos 1 sesión individual de preparación para conocernos, conversar sobre la propuesta e indagar en tu intención, experiencia previa y cultivo de tus recursos de cara al viaje. En este encuentro también conversamos sobre tu momento vital y tu historia, para ver juntos si la propuesta es adecuada para vos en este momento.",
   },
   {
     icon: Brain,
@@ -51,7 +72,7 @@ const steps = [
     icon: Moon,
     number: "04",
     title: "Experiencia de Presencia y Música",
-    description: "[TEXTO A REDACTAR POR GERMÁN]",
+    description: "Durante la noche del sábado nos adentramos en un espacio de quietud, música en vivo y escucha interior. Un tiempo para habitar la presencia, con acompañamiento cercano y cuidado durante todo el proceso, honrando cada recorrido como único.",
   },
   {
     icon: Sunrise,
@@ -97,7 +118,7 @@ const ViajeSanador = () => {
               Viaje <span className="italic text-accent">Sanador</span>
             </h1>
             <p className="font-display text-lg sm:text-xl text-primary-foreground/80 mb-8">
-              Retiro de autoconocimiento y estados ampliados de consciencia
+              Retiro de autoconocimiento, presencia y trabajo personal profundo
             </p>
             <p className="font-body text-base lg:text-lg text-primary-foreground/70 max-w-3xl leading-relaxed">
               Un retiro vivencial donde nos sumergimos en una experiencia de trabajo personal profundo.
@@ -109,16 +130,96 @@ const ViajeSanador = () => {
         </div>
       </section>
 
+      {/* Próxima edición: enero 2027 */}
+      <section id="enero-2027" className="py-16 lg:py-20 px-6 sm:px-12 lg:px-16 bg-card">
+        <div className="max-w-5xl mx-auto">
+          <FadeIn>
+            <div className="flex items-center gap-4 mb-6">
+              <div className="h-px w-12 bg-accent" />
+              <span className="font-body text-sm tracking-widest uppercase text-muted-foreground">Próxima edición</span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl text-foreground mb-10">
+              {EDICION.titulo.split(" · ")[0]} <span className="italic text-accent">· {EDICION.titulo.split(" · ")[1]}</span>
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <div className="grid sm:grid-cols-3 gap-4 mb-8">
+              <div className="p-6 border border-border rounded-sm bg-background">
+                <CalendarDays className="w-5 h-5 text-accent mb-3" strokeWidth={1.5} />
+                <p className="font-display text-lg text-foreground mb-1">{EDICION.fechas}</p>
+                <p className="font-body text-sm text-muted-foreground">{EDICION.fechasDetalle}</p>
+              </div>
+              <div className="p-6 border border-border rounded-sm bg-background">
+                <MapPin className="w-5 h-5 text-accent mb-3" strokeWidth={1.5} />
+                <p className="font-display text-lg text-foreground mb-1">{EDICION.zona}</p>
+                <p className="font-body text-sm text-muted-foreground">{EDICION.zonaDetalle}</p>
+              </div>
+              <div className="p-6 border border-border rounded-sm bg-background">
+                <Users className="w-5 h-5 text-accent mb-3" strokeWidth={1.5} />
+                <p className="font-display text-lg text-foreground mb-1">{EDICION.cupo}</p>
+                <p className="font-body text-sm text-muted-foreground">Para cuidar la intimidad y el acompañamiento de cada persona</p>
+              </div>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.15}>
+            <div className="grid md:grid-cols-2 gap-4 mb-10">
+              <div className="p-6 border border-border rounded-sm bg-background">
+                <div className="flex items-center gap-3 mb-4">
+                  <Sparkles className="w-5 h-5 text-accent" strokeWidth={1.5} />
+                  <h3 className="font-display text-xl text-foreground">Incluye</h3>
+                </div>
+                <ul className="space-y-2">
+                  {EDICION.incluye.map((item) => (
+                    <li key={item} className="font-body text-sm text-muted-foreground leading-relaxed flex gap-2">
+                      <span className="text-accent">·</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="p-6 border border-border rounded-sm bg-background">
+                <div className="flex items-center gap-3 mb-4">
+                  <Wallet className="w-5 h-5 text-accent" strokeWidth={1.5} />
+                  <h3 className="font-display text-xl text-foreground">Valor e inscripción</h3>
+                </div>
+                {EDICION.precio ? (
+                  <p className="font-display text-2xl text-foreground mb-3">{EDICION.precio}</p>
+                ) : null}
+                <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                  {EDICION.precio
+                    ? "Para reservar tu lugar, escribinos. Antes de confirmar coordinamos una entrevista para conocernos."
+                    : "Escribinos para conocer el valor y las formas de pago. Antes de confirmar tu lugar coordinamos una entrevista para conocernos."}
+                </p>
+              </div>
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <div className="text-center">
+              <a
+                href={WHATSAPP_EDICION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground font-body text-sm font-medium rounded-sm hover:bg-primary/90 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Quiero más información
+              </a>
+              <Aviso className="mt-8" />
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* Galería fotográfica */}
       <section className="py-12 px-6 sm:px-12 lg:px-16">
         <div className="max-w-5xl mx-auto">
           <FadeIn>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
               <div className="aspect-square overflow-hidden rounded-sm col-span-2 row-span-2">
-                <img src={viajeFuego} alt="Ceremonia de fuego" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                <img src={viajeFuego} alt="Fogón del retiro" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="aspect-square overflow-hidden rounded-sm">
-                <img src={viajeNoche} alt="Ritual nocturno" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                <img src={viajeNoche} alt="Noche en el retiro" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="aspect-square overflow-hidden rounded-sm">
                 <img src={viajeCirculo} alt="Círculo grupal" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />

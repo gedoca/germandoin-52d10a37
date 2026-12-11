@@ -19,7 +19,7 @@ const WHATSAPP_URL = "https://wa.me/5491162720879";
 
 /** Actividades confirmadas a futuro, ordenadas por fecha. Las ya realizadas quedan en pastEvents como archivo. */
 export const upcomingEvents: AgendaEvent[] = [
-  { type: "Retiro", name: "Viaje Sanador", icon: Compass, location: "Argentina", date: "Enero 2027", dateDetail: "Segunda quincena de enero 2027", link: "/viaje-sanador", highlighted: false, slug: "viaje-sanador" },
+  { type: "Retiro", name: "Viaje Sanador", icon: Compass, location: "Provincia de Buenos Aires, Argentina", date: "Enero 2027", dateDetail: "Sábado 9 y domingo 10 de enero de 2027 · cupo hasta 10 personas", link: "/viaje-sanador", highlighted: false, slug: "viaje-sanador" },
   { type: "Conferencia Taller", name: "Pedagogía del Vínculo", icon: Mic, location: "Isoca Festival", date: "Febrero 2027", dateDetail: "Febrero 2027 · fecha a confirmar", link: WHATSAPP_URL, external: true, highlighted: true, slug: "isoca" },
   { type: "Taller", name: "Grupo de Investigación Vincular", icon: Users, location: "Buenos Aires, Argentina", date: "Marzo 2027", dateDetail: "Marzo 2027", link: WHATSAPP_URL, external: true, highlighted: false, slug: "investigacion-vincular" },
   { type: "Festival", name: "Fiesta de la Pedagogía Viva", icon: PartyPopper, location: "Lugar por confirmar", date: "Julio 2027", dateDetail: "Julio 2027", link: WHATSAPP_URL, external: true, highlighted: false, slug: "fiesta-pedagogia" },
