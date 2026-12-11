@@ -72,7 +72,7 @@ const steps = [
     icon: Moon,
     number: "04",
     title: "Experiencia de Presencia y Música",
-    description: "Durante la noche del sábado nos adentramos en un espacio de quietud, música en vivo y escucha interior. Un tiempo para habitar la presencia, con acompañamiento cercano y cuidado durante todo el proceso, honrando cada recorrido como único.",
+    description: "Durante la noche del sábado nos adentramos en un espacio de quietud, música y escucha interior. Un tiempo para habitar la presencia, con acompañamiento cercano y cuidado durante todo el proceso, honrando cada recorrido como único.",
   },
   {
     icon: Sunrise,
@@ -299,25 +299,13 @@ const ViajeSanador = () => {
               <div className="h-px w-12 bg-accent" />
               <span className="font-body text-sm tracking-widest uppercase text-muted-foreground">Facilitación</span>
             </div>
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="max-w-2xl">
               <div className="p-8 border border-border rounded-sm bg-card">
                 <h3 className="font-display text-2xl text-foreground mb-3">Germán Doin</h3>
                 <p className="font-body text-sm text-muted-foreground leading-relaxed">
                   Educador, comunicador y acompañante en procesos de autoconocimiento. Cofundador y mentor
                   en Arka – Escuela de Formación Transpersonal. Con más de 15 años de experiencia coordinando
                   grupos en el ámbito educativo, artístico y de acompañamiento. Formado en Gestalt y enfoques integrativos.
-                </p>
-              </div>
-              <div className="p-8 border border-border rounded-sm bg-card">
-                <h3 className="font-display text-2xl text-foreground mb-3">
-                  <a href="https://www.allegramusica.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
-                    Cintia Alegre
-                  </a>
-                </h3>
-                <p className="font-body text-sm text-muted-foreground leading-relaxed">
-                  Música, cantautora y facilitadora en exploración vocal. Formada en Psicología Social y especializada en
-                  exploración de la voz como herramienta de autoconocimiento y transformación. Ha acompañado
-                  grupos por más de 10 años en espacios de música, canto y procesos expresivos.
                 </p>
               </div>
             </div>
