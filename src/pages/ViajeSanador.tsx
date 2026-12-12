@@ -28,7 +28,7 @@ const EDICION = {
     "El desayuno y la dinámica de integración del domingo",
   ],
   /** Si queda vacío, la página invita a consultar el valor por WhatsApp. */
-  precio: "",
+  precio: "$300.000 por persona",
   whatsappTexto: "Hola Germán, quiero recibir información sobre el Viaje Sanador de enero 2027.",
 };
 
